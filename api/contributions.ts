@@ -6,7 +6,7 @@ import { PATCHES, HEADLINE_FALLBACK } from '../src/data/content';
 
 const DEFAULT_GERRIT_OWNER = 'Akaza24';
 const WIKIMEDIA_USER_AGENT =
-  'adarshk-portfolio/1.0 (https://adarshk.me; kesharwaniadarsh24@gmail.com)';
+  'adarshk-portfolio/1.0 (https://adarshk.me; kesharwaniadarsh335@gmail.com)';
 
 function getEnvVar(name: string): string | undefined {
   const maybeProcess = (

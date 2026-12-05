@@ -8,7 +8,7 @@ import path from 'node:path';
 const OUT_FILE = path.resolve(process.cwd(), 'src/data/generated-contributions.json');
 const DEFAULT_OWNER = 'Akaza24';
 const WIKIMEDIA_USER_AGENT =
-  'adarshk-portfolio/1.0 (https://adarshk.me; kesharwaniadarsh24@gmail.com)';
+  'adarshk-portfolio/1.0 (https://adarshk.me; kesharwaniadarsh335@gmail.com)';
 
 const PROJECT_MAP = new Map([
   ['mediawiki/core', 'MediaWiki Core'],

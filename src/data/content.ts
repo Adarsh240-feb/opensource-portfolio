@@ -53,11 +53,11 @@ export const SITE_META = {
   domain: 'adarshk.me',
   tagline: 'Open-Source Developer & MediaWiki Contributor',
   since: 'January 2026',
-  email: 'kesharwaniadarsh24@gmail.com',
+  email: 'kesharwaniadarsh335@gmail.com',
   links: {
     github: 'https://github.com/Adarsh240-feb',
     linkedin: 'https://linkedin.com/in/adarsh-kesharwani',
-    email: 'mailto:kesharwaniadarsh24@gmail.com',
+    email: 'mailto:kesharwaniadarsh335@gmail.com',
     gerrit: 'https://gerrit.wikimedia.org/r/q/owner:Akaza24',
     phabricator: 'https://phabricator.wikimedia.org/p/Akaza24/',
   },
