@@ -94,6 +94,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
     background-color: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
@@ -101,6 +102,11 @@
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: 5.5rem;
   }
 
   body {
@@ -148,14 +154,16 @@
 @keyframes page-enter {
   from {
     opacity: 0;
+    transform: translate3d(0, 10px, 0);
   }
   to {
     opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .page-transition {
-  animation: page-enter 240ms var(--ease-primary);
+  animation: page-enter 380ms var(--ease-primary) both;
 }
 
 /* Editorial surface depth */

@@ -31,9 +31,10 @@ export function PatchesPage({
         fallback={
           <section
             id="analytics"
+            aria-label="Loading analytics"
             className="py-20 sm:py-28 mx-auto max-w-[1280px] px-5 sm:px-8"
           >
-            <div className="h-[420px] rounded-3xl border border-[var(--line)] bg-[var(--surface)] animate-pulse" />
+            <div className="h-[420px] rounded-3xl border border-[var(--line)] bg-[var(--surface)]/60" />
           </section>
         }
       >

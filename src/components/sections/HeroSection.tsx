@@ -12,8 +12,8 @@ import { useReducedMotion } from '@/lib/motion';
 /**
  * Hero effect tuning variables (edit duration, easing, colors, and media here)
  */
-export const HERO_INTRO_DURATION_MS = 1900;
-export const HERO_SCROLL_SCRUB_SYNC = 0.24;
+export const HERO_INTRO_DURATION_MS = 1150;
+export const HERO_SCROLL_SCRUB_SYNC = 0.14;
 export const HERO_EASING = 'cubic-bezier(0.22, 1, 0.36, 1)';
 export const HERO_OPENING_DARK_BG = '#090B0E';
 
@@ -181,33 +181,19 @@ export function HeroSection({
     });
   }, [finishIntro]);
 
-  // Lock scroll & hide navbar before first paint on every refresh
+  // Lock scroll & hide navbar before first paint on direct home arrival (skip on #hash deep links)
   useIsomorphicLayoutEffect(() => {
-    if (reducedMotion) {
-      unlockScroll();
-      onIntroStateChange?.(false);
-      if (heroContentRef.current) {
-        animate(heroContentRef.current, {
-          opacity: [0, 1],
-          duration: 300,
-          ease: HERO_EASING,
-        });
-      }
-      return;
-    }
+    const hasHash = Boolean(window.location.hash);
 
-    if (introPlayedThisLoad) {
+    if (reducedMotion || introPlayedThisLoad || hasHash) {
+      introPlayedThisLoad = true;
       unlockScroll();
       onIntroStateChange?.(false);
       return;
     }
 
     onIntroStateChange?.(true);
-    const scrollbarGap = window.innerWidth - document.documentElement.clientWidth;
     document.body.style.overflow = 'hidden';
-    if (scrollbarGap > 0) {
-      document.body.style.paddingRight = `${scrollbarGap}px`;
-    }
     setIntroActive(true);
 
     return () => {
@@ -226,6 +212,9 @@ export function HeroSection({
     const borderFrame = borderFrameRef.current;
     const headline = introHeadlineRef.current;
     if (!overlay || !cardClip || !borderFrame || !headline) return;
+
+    // Now that the opaque portal overlay covers the viewport, reveal #root beneath it seamlessly
+    document.documentElement.removeAttribute('data-hero-intro');
 
     let isCleanedUp = false;
     const isMobile = window.innerWidth < 768;
@@ -253,38 +242,38 @@ export function HeroSection({
       {
         clipPath: [startInset, endInset],
         scale: [0.97, 1],
-        duration: Math.round(HERO_INTRO_DURATION_MS * 0.68),
+        duration: Math.round(HERO_INTRO_DURATION_MS * 0.66),
       },
-      260
+      40
     )
       // 2. Thin border frame expands slightly and fades out
       .add(
         borderFrame,
         {
           opacity: [1, 0],
-          scale: [1, 1.12],
-          duration: Math.round(HERO_INTRO_DURATION_MS * 0.46),
+          scale: [1, 1.1],
+          duration: Math.round(HERO_INTRO_DURATION_MS * 0.44),
         },
-        260
+        40
       )
       // 3. Headline scales up smoothly over the expanding card to its final position
       .add(
         headline,
         {
-          scale: [isMobile ? 0.88 : 0.82, 1],
-          opacity: [0.9, 1],
-          duration: Math.round(HERO_INTRO_DURATION_MS * 0.66),
+          scale: [isMobile ? 0.9 : 0.86, 1],
+          opacity: [0.92, 1],
+          duration: Math.round(HERO_INTRO_DURATION_MS * 0.64),
         },
-        260
+        40
       )
       // 4. Cross-fade seamlessly into the interactive pinned Hero (and reveal Navbar)
       .add(
         overlay,
         {
           opacity: [1, 0],
-          duration: 320,
+          duration: 440,
         },
-        Math.round(HERO_INTRO_DURATION_MS * 0.82)
+        Math.round(HERO_INTRO_DURATION_MS * 0.62)
       );
 
     const onWheelOrTouch = () => skipIntro();
@@ -327,16 +316,16 @@ export function HeroSection({
       .add(
         surface,
         {
-          scale: [1, 0.96],
-          clipPath: ['inset(0% 0% 0% 0% round 0px)', 'inset(3% 2.5% 3% 2.5% round 28px)'],
+          scale: [1, 0.975],
+          clipPath: ['inset(0% 0% 0% 0% round 0px)', 'inset(2% 1.8% 2% 1.8% round 24px)'],
         },
         0
       )
       .add(
         content,
         {
-          y: [0, -28],
-          opacity: [1, 0.35],
+          y: [0, -20],
+          opacity: [1, 0.55],
         },
         0
       );
@@ -404,7 +393,7 @@ export function HeroSection({
         )}
 
       {/* Pinned/sticky outer scroll track (always in HTML for SEO & zero layout shift) */}
-      <div ref={trackRef} className="relative min-h-[86svh] md:min-h-[122vh]">
+      <div ref={trackRef} className="relative min-h-[86svh] md:min-h-[108vh]">
         <div
           ref={heroSurfaceRef}
           className="md:sticky md:top-16 min-h-[86svh] md:min-h-[calc(100vh-4rem)] w-full flex items-center overflow-hidden will-change-[transform,clip-path]"
@@ -484,7 +473,7 @@ export function HeroSection({
                         src="/images/adarsh-portrait.jpg"
                         alt="Adarsh Kesharwani"
                         loading="eager"
-                        decoding="async"
+                        decoding="sync"
                         className="h-full w-full object-cover object-top"
                       />
                       <div

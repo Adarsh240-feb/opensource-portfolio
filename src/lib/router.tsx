@@ -43,32 +43,46 @@ export function RouterProvider({
       setPath(normalizeRoute(window.location.pathname));
     };
     window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
-  }, []);
 
-  const navigate = React.useCallback((to: string, hash?: string) => {
-    if (typeof window === 'undefined') return;
-    const url = new URL(to, window.location.origin);
-    const nextPath = normalizeRoute(url.pathname);
-    const targetHash = hash ?? url.hash;
-    const nextFull = nextPath + url.search + (targetHash || '');
-
-    if (nextFull !== window.location.pathname + window.location.search + window.location.hash) {
-      window.history.pushState({}, '', nextFull);
-    }
-    setPath(nextPath);
-
-    if (targetHash) {
-      const id = targetHash.replace(/^#/, '');
+    if (window.location.hash) {
+      const id = window.location.hash.replace(/^#/, '');
       window.requestAnimationFrame(() => {
         window.setTimeout(() => {
           document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-        }, 40);
+        }, 80);
       });
-    } else {
-      window.scrollTo({ top: 0, behavior: 'auto' });
     }
+
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
+
+  const navigate = React.useCallback(
+    (to: string, hash?: string) => {
+      if (typeof window === 'undefined') return;
+      const url = new URL(to, window.location.origin);
+      const nextPath = normalizeRoute(url.pathname);
+      const targetHash = hash ?? url.hash;
+      const nextFull = nextPath + url.search + (targetHash || '');
+      const sameRoute = nextPath === path;
+
+      if (nextFull !== window.location.pathname + window.location.search + window.location.hash) {
+        window.history.pushState({}, '', nextFull);
+      }
+      setPath(nextPath);
+
+      if (targetHash) {
+        const id = targetHash.replace(/^#/, '');
+        window.requestAnimationFrame(() => {
+          window.setTimeout(() => {
+            document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+          }, sameRoute ? 0 : 60);
+        });
+      } else {
+        window.scrollTo({ top: 0, behavior: sameRoute ? 'smooth' : 'instant' });
+      }
+    },
+    [path]
+  );
 
   return (
     <RouterContext.Provider value={{ path, navigate }}>
@@ -88,10 +102,18 @@ export function useRouter() {
 export function RouteLink({
   href,
   onClick,
+  onMouseEnter,
+  onFocus,
   children,
   ...props
 }: React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
   const { navigate } = useRouter();
+
+  const warmRouteChunk = () => {
+    if (href.startsWith('/patches')) {
+      void import('@/components/sections/DataVizSection');
+    }
+  };
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     onClick?.(e);
@@ -111,7 +133,19 @@ export function RouteLink({
   };
 
   return (
-    <a href={href} onClick={handleClick} {...props}>
+    <a
+      href={href}
+      onClick={handleClick}
+      onMouseEnter={(e) => {
+        onMouseEnter?.(e);
+        warmRouteChunk();
+      }}
+      onFocus={(e) => {
+        onFocus?.(e);
+        warmRouteChunk();
+      }}
+      {...props}
+    >
       {children}
     </a>
   );

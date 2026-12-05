@@ -41,7 +41,16 @@ function PortfolioShell() {
     setIsDesktopCursorReady(mq.matches);
     const onChange = (e: MediaQueryListEvent) => setIsDesktopCursorReady(e.matches);
     mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
+
+    // Idle-prefetch ECharts analytics bundle so navigating to /patches has zero loading flash
+    const timer = window.setTimeout(() => {
+      void import('@/components/sections/DataVizSection');
+    }, 650);
+
+    return () => {
+      mq.removeEventListener('change', onChange);
+      window.clearTimeout(timer);
+    };
   }, []);
 
   const handleFilterAndJumpToLedger = useCallback(

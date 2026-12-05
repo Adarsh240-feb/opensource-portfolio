@@ -32,6 +32,7 @@
     <meta name="twitter:image" content="https://adarshk.me/og-preview.svg" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="image" href="/images/adarsh-portrait.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -45,12 +46,22 @@
           var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
           var theme = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
           if (theme === 'dark') document.documentElement.classList.add('dark');
+          var isRoot = window.location.pathname.replace(/\/+$/, '') === '';
+          var noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (isRoot && !window.location.hash && !noMotion) {
+            document.documentElement.setAttribute('data-hero-intro', '1');
+          }
         } catch (e) {}
       })();
     </script>
     <style>
       html, body { background-color: #f4f4f0; }
       html.dark, html.dark body { background-color: #0f1115; }
+      html[data-hero-intro='1'], html[data-hero-intro='1'] body {
+        background-color: #090b0e !important;
+        overflow: hidden;
+      }
+      html[data-hero-intro='1'] #root { opacity: 0; }
     </style>
   </head>
   <body>
