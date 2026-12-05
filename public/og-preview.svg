@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#F4F4F0"/>
+  <rect x="48" y="48" width="1104" height="534" rx="28" fill="#FFFFFF" stroke="#D9D9D2" stroke-width="2"/>
+  <circle cx="1020" cy="145" r="140" fill="#0B7B5C" fill-opacity="0.1"/>
+  <circle cx="960" cy="480" r="180" fill="#2353D8" fill-opacity="0.08"/>
+  <rect x="96" y="104" width="328" height="38" rx="19" fill="#0B7B5C" fill-opacity="0.12"/>
+  <circle cx="118" cy="123" r="5" fill="#0B7B5C"/>
+  <text x="134" y="129" fill="#0B7B5C" font-family="monospace" font-size="16" font-weight="600">ADARSH KESHARWANI · OPEN SOURCE</text>
+  <text x="96" y="232" fill="#14161A" font-family="system-ui, sans-serif" font-size="68" font-weight="700">Adarsh Kesharwani</text>
+  <text x="96" y="294" fill="#5B606B" font-family="system-ui, sans-serif" font-size="28">MediaWiki Core &amp; Extension Contributor · Toolforge Builder</text>
+  <rect x="96" y="366" width="230" height="128" rx="20" fill="#F4F4F0" stroke="#D9D9D2"/>
+  <text x="122" y="428" fill="#14161A" font-family="system-ui, sans-serif" font-size="48" font-weight="700">45</text>
+  <text x="122" y="464" fill="#5B606B" font-family="monospace" font-size="16">PATCHES SUBMITTED</text>
+  <rect x="350" y="366" width="230" height="128" rx="20" fill="#F4F4F0" stroke="#D9D9D2"/>
+  <text x="376" y="428" fill="#0B7B5C" font-family="system-ui, sans-serif" font-size="48" font-weight="700">20+</text>
+  <text x="376" y="464" fill="#5B606B" font-family="monospace" font-size="16">PATCHES MERGED</text>
+  <rect x="604" y="366" width="230" height="128" rx="20" fill="#F4F4F0" stroke="#D9D9D2"/>
+  <text x="630" y="428" fill="#14161A" font-family="system-ui, sans-serif" font-size="48" font-weight="700">10+</text>
+  <text x="630" y="464" fill="#5B606B" font-family="monospace" font-size="16">WIKIMEDIA EXTENSIONS</text>
+  <rect x="858" y="366" width="230" height="128" rx="20" fill="#F4F4F0" stroke="#D9D9D2"/>
+  <text x="884" y="428" fill="#14161A" font-family="system-ui, sans-serif" font-size="48" font-weight="700">50+</text>
+  <text x="884" y="464" fill="#5B606B" font-family="monospace" font-size="16">STUDENTS MENTORED</text>
+</svg>

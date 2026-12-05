@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adarsh Kesharwani — Open-Source Developer &amp; MediaWiki Contributor</title>
+    <meta
+      name="description"
+      content="Open-source portfolio of Adarsh Kesharwani: Wikimedia Gerrit contributions by Akaza24 across MediaWiki Core, extensions, and Toolforge tools (Commons Collage Studio &amp; Gerrit-It)."
+    />
+    <meta name="theme-color" content="#F4F4F0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0F1115" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://adarshk.me/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adarshk.me/" />
+    <meta property="og:title" content="Adarsh Kesharwani — Open-Source Portfolio" />
+    <meta
+      property="og:description"
+      content="Verifiable open-source proof: Wikimedia Gerrit contributions by Akaza24 across MediaWiki Core and extensions, Toolforge tools, and 50+ students mentored."
+    />
+    <meta property="og:image" content="https://adarshk.me/og-preview.svg" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Adarsh Kesharwani — Open-Source Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Akaza24 Wikimedia Gerrit contributions, Commons Collage Studio &amp; Gerrit-It on Toolforge, and WikiClub Tech-UIT."
+    />
+    <meta name="twitter:image" content="https://adarshk.me/og-preview.svg" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('adarshk-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
+          if (theme === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      html, body { background-color: #f4f4f0; }
+      html.dark, html.dark body { background-color: #0f1115; }
+    </style>
+  </head>
+  <body>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
